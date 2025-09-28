@@ -1,0 +1,21 @@
+---
+- name: Install MYQ Client and copy config directly from Ansible controller
+  hosts: users
+  tasks:
+    - name: Create Temp directory if not exists
+      win_file:
+        path: C:\Temp
+        state: directory
+
+    - name: Copy MYQ installer from Ansible controller
+      win_copy:
+        src: /home/hussein/MyQ.msi
+        dest: C:\Temp\MyQ.msi
+
+    - name: Copy MYQ config file from Ansible controller
+      win_copy:
+        src: /home/hussein/config.ini
+        dest: C:\Temp\config.ini
+
+    - name: Install MYQ Client silently
+      win_command: 'msiexec /i "C:\\Temp\\MyQ.msi" /quiet /l*v C:\\Temp\\myq_install.log'
